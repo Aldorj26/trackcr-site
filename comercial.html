@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comercial e Vendas – Track</title>
+  <link rel="icon" href="data:,">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'track-blue':      '#0066CC',
+            'track-darkblue':  '#003366',
+            'track-gray':      '#F5F7FA',
+            'track-lightblue': '#3399FF',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      display: none; position: absolute; top: calc(100% + 8px); left: 0;
+      background: white; border-radius: 0.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      min-width: 200px; z-index: 50; padding: 0.4rem 0; border: 1px solid #e5e7eb;
+    }
+    .dropdown-menu.open { display: block; }
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+    nav.scrolled { box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+    input:focus, textarea:focus { outline: none; border-color: #0066cc !important; box-shadow: 0 0 0 3px rgba(0,102,204,0.12); }
+    .product-card { display: flex; flex-direction: column; }
+    .product-card .card-body { flex: 1; }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-100 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html">
+          <img src="https://www.trackcr.com.br/lovable-uploads/f7889a7e-4af0-4a4f-ba6d-0390a7f56ae7.png" alt="Track" class="h-8" />
+        </a>
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="text-gray-700 hover:text-track-blue font-medium transition-colors text-sm">Início</a>
+          <div class="dropdown">
+            <button onclick="toggleDropdown(this)" class="flex items-center gap-1 text-track-blue font-semibold transition-colors text-sm">
+              Soluções
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="dropdown-menu">
+              <a href="financeiro.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-track-gray hover:text-track-blue">Financeiro</a>
+              <a href="comercial.html" class="block px-4 py-2 text-sm font-semibold text-track-blue bg-blue-50">Comercial e Vendas</a>
+              <a href="ia.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-track-gray hover:text-track-blue">Inteligência Artificial</a>
+            </div>
+          </div>
+          <a href="noticias.html" class="text-gray-700 hover:text-track-blue font-medium transition-colors text-sm">Notícias</a>
+          <a href="index.html#sobre" class="text-gray-700 hover:text-track-blue font-medium transition-colors text-sm">Sobre Nós</a>
+          <a href="index.html#contato" class="text-gray-700 hover:text-track-blue font-medium transition-colors text-sm">Contato</a>
+        </nav>
+        <div class="hidden md:block">
+          <a href="index.html#contato" class="bg-track-blue hover:bg-track-darkblue text-white font-semibold px-6 py-2.5 rounded-lg text-sm transition-colors duration-200">Fale Conosco</a>
+        </div>
+        <button class="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="md:hidden border-t border-gray-100 pb-4">
+        <div class="flex flex-col gap-1 pt-3">
+          <a href="index.html" class="py-2 px-1 text-gray-700 font-medium text-sm">Início</a>
+          <a href="financeiro.html" class="py-2 px-1 text-gray-700 font-medium text-sm">Financeiro</a>
+          <a href="comercial.html" class="py-2 px-1 text-track-blue font-semibold text-sm">Comercial e Vendas</a>
+          <a href="ia.html" class="py-2 px-1 text-gray-700 font-medium text-sm">Inteligência Artificial</a>
+          <a href="index.html#contato" class="mt-2 bg-track-blue text-white font-semibold px-6 py-2.5 rounded-lg text-sm text-center">Fale Conosco</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="h-16 md:h-20"></div>
+
+  <!-- HERO -->
+  <section class="bg-gradient-to-r from-track-darkblue to-track-blue text-white py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/10 text-blue-100 text-sm font-medium px-4 py-1.5 rounded-full mb-6">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10" stroke-linecap="round"/>
+          <line x1="12" y1="20" x2="12" y2="4" stroke-linecap="round"/>
+          <line x1="6"  y1="20" x2="6"  y2="14" stroke-linecap="round"/>
+        </svg>
+        Comercial e Vendas
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">Dados e inteligência para<br/>vender mais e melhor</h1>
+      <p class="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto">
+        Soluções de Business Intelligence, automação de dados e gestão financeira para transformar informação em resultado comercial.
+      </p>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="py-16 md:py-20 bg-track-gray">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-track-darkblue mb-3">Nossos Produtos</h2>
+        <p class="text-gray-600 max-w-xl mx-auto">Transforme dados em decisões estratégicas e acelere o crescimento do seu negócio</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+
+        <!-- CARD 1 — INTELIGÊNCIA DE DADOS -->
+        <div class="product-card bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+          <div class="bg-track-blue px-6 pt-8 pb-10 text-center">
+            <div class="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <line x1="18" y1="20" x2="18" y2="10" stroke-linecap="round"/>
+                <line x1="12" y1="20" x2="12" y2="4" stroke-linecap="round"/>
+                <line x1="6"  y1="20" x2="6"  y2="14" stroke-linecap="round"/>
+                <line x1="2"  y1="20" x2="22" y2="20" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">BI & Analytics</span>
+            <h3 class="text-2xl font-bold text-white">Inteligência de Dados</h3>
+            <p class="text-blue-100 text-sm mt-2">Visualização e análise avançada</p>
+          </div>
+          <div class="card-body px-6 pt-6 pb-2">
+            <p class="text-gray-600 text-sm leading-relaxed mb-6 text-center">
+              Plataforma completa de Business Intelligence que transforma dados brutos em dashboards interativos, relatórios estratégicos e insights acionáveis para toda a empresa.
+            </p>
+            <ul class="space-y-2.5">
+              <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Dashboards interativos em tempo real
+              </li>
+              <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Visualização e análise de dados avançada
+              </li>
+              <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Geotecnologias e inteligência de localização
+              </li>
+              <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Virtualização de dados com acesso seguro
+              </li>
+              <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Cultura Data Driven para tomada de decisão
+              </li>
+              <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                BI especializado para varejo e supermercados
+              </li>
+            </ul>
+          </div>
+          <div class="px-6 pb-6 pt-4">
+            <a href="index.html#contato" class="block w-full bg-track-blue hover:bg-track-darkblue text-white font-semibold py-3.5 px-6 rounded-xl text-sm text-center transition-colors duration-200">
+              Saiba mais sobre BI &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- CARD 2 — AUTOMAÇÃO DE DADOS -->
+        <div class="product-card bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+          <div class="bg-track-darkblue px-6 pt-8 pb-10 text-center">
+            <div class="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </div>
+            <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">ETL & Integração</span>
+            <h3 class="text-2xl font-bold text-white">Automação de Dados</h3>
+            <p class="text-blue-100 text-sm mt-2">Coleta, preparo e distribuição</p>
+          </div>
+          <div class="card-body px-6 pt-6 pb-2">
+            <p class="text-gray-600 text-sm leading-relaxed mb-6 text-center">
+              Framework completo de automação que coleta, prepara e distribui dados de múltiplas fontes, garantindo informações confiáveis para análise e tomada de decisão.
+            </p>
+            <ul class="space-y-2.5">
+              <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                +400 conectores (SAP, Oracle, Salesforce, APIs)
+              </li>
+              <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Pipeline ETL: extrair, limpar e unificar dados
+              </li>
+              <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Catalogação e descoberta de dados
+              </li>
+              <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Alertas e gatilhos automáticos
+              </li>
+              <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Data Lake governado com rastreamento
+              </li>
+              <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Google Cloud e modelagem preditiva
+              </li>
+            </ul>
+          </div>
+          <div class="px-6 pb-6 pt-4">
+            <a href="index.html#contato" class="block w-full bg-track-darkblue hover:bg-track-blue text-white font-semibold py-3.5 px-6 rounded-xl text-sm text-center transition-colors duration-200">
+              Saiba mais sobre Automação &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- CARD 3 — ANTECIPAÇÃO DE RECEBÍVEIS -->
+        <div class="product-card bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+          <div class="bg-track-lightblue px-6 pt-8 pb-10 text-center">
+            <div class="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+              </svg>
+            </div>
+            <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">Crédito</span>
+            <h3 class="text-2xl font-bold text-white">Antecipação de Recebíveis</h3>
+            <p class="text-blue-100 text-sm mt-2">Capital de giro em até 40 minutos</p>
+          </div>
+          <div class="card-body px-6 pt-6 pb-2">
+            <p class="text-gray-600 text-sm leading-relaxed mb-6 text-center">
+              Solução 100% digital para antecipar notas fiscais, duplicatas e contratos. Dinheiro na conta rapidamente, sem burocracia, com segurança e transparência.
+            </p>
+
+            <div class="mb-5">
+              <p class="text-xs font-bold text-track-darkblue uppercase tracking-wider mb-3">Antecipação</p>
+              <ul class="space-y-2.5">
+                <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                  <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  Processo 100% digital — dinheiro em até 40 min
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                  <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  Antecipa NFs, duplicatas e contratos
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                  <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  Portal do Fornecedor — pague à vista sem impactar prazos
+                </li>
+              </ul>
+            </div>
+
+            <div class="mb-4">
+              <p class="text-xs font-bold text-track-darkblue uppercase tracking-wider mb-3">Gestão Financeira</p>
+              <ul class="space-y-2.5">
+                <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                  <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  Conta digital integrada e segura
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                  <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  IA própria para atendimento e suporte
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                  <svg class="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  Regulado ANBIMA, CVM e ANFAC
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="index.html#contato" class="block w-full bg-track-lightblue hover:bg-track-blue text-white font-semibold py-3.5 px-6 rounded-xl text-sm text-center transition-colors duration-200">
+              Saiba mais sobre Antecipação &rarr;
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUE ESCOLHER -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-track-darkblue mb-3">Por que escolher nossas soluções?</h2>
+        <p class="text-gray-600 max-w-xl mx-auto">Tecnologia de ponta aliada a atendimento consultivo para resultados reais</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center p-6">
+          <div class="bg-blue-50 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="h-7 w-7 text-track-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2 text-sm">Agilidade</h3>
+          <p class="text-gray-600 text-xs">Implementação rápida com resultados em semanas, não meses</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="bg-blue-50 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="h-7 w-7 text-track-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2 text-sm">Segurança</h3>
+          <p class="text-gray-600 text-xs">Dados protegidos com governança e compliance</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="bg-blue-50 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="h-7 w-7 text-track-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2 text-sm">Consultivo</h3>
+          <p class="text-gray-600 text-xs">Equipe especializada por setor para soluções customizadas</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="bg-blue-50 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="h-7 w-7 text-track-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2 text-sm">Integração</h3>
+          <p class="text-gray-600 text-xs">+400 conectores para integrar qualquer sistema</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-gradient-to-r from-track-darkblue to-track-blue text-white text-center">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Pronto para transformar dados em resultados?</h2>
+      <p class="text-blue-100 mb-8 text-lg">Fale com nosso time e descubra como acelerar suas vendas com inteligência de dados.</p>
+      <a href="index.html#contato" class="inline-flex items-center gap-2 bg-white text-track-blue font-bold px-8 py-4 rounded-xl text-sm hover:bg-blue-50 transition-colors">
+        Fale com um especialista
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-track-darkblue text-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 py-16">
+        <div class="space-y-4">
+          <p class="text-2xl font-bold text-center tracking-widest">TRACK</p>
+          <p class="text-gray-300 text-sm text-center">Antecipamos o futuro da sua empresa com inovação.</p>
+        </div>
+        <div>
+          <h4 class="text-base font-semibold mb-6">Links Rápidos</h4>
+          <ul class="space-y-3">
+            <li><a href="index.html" class="text-gray-300 hover:text-white text-sm">Início</a></li>
+            <li><a href="financeiro.html" class="text-gray-300 hover:text-white text-sm">Financeiro</a></li>
+            <li><a href="comercial.html" class="text-white text-sm font-semibold">Comercial e Vendas</a></li>
+            <li><a href="ia.html" class="text-gray-300 hover:text-white text-sm">Inteligência Artificial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-base font-semibold mb-6">Contato</h4>
+          <ul class="space-y-3">
+            <li class="text-gray-300 text-sm">Florianópolis e Brusque - SC</li>
+            <li><a href="https://wa.me/5548999155655" class="text-gray-300 hover:text-white text-sm">(48) 99915-5655</a></li>
+            <li><a href="https://wa.me/5547996085000" class="text-gray-300 hover:text-white text-sm">(47) 99608-5000</a></li>
+            <li><a href="mailto:track@trackcr.com.br" class="text-gray-300 hover:text-white text-sm">track@trackcr.com.br</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 py-6 text-center">
+        <p class="text-gray-400 text-sm">&copy; 2025 Track Soluções. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/5547996085000" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-105">
+    <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    function toggleDropdown(btn) {
+      const menu = btn.nextElementSibling;
+      const isOpen = menu.classList.contains('open');
+      document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open'));
+      if (!isOpen) menu.classList.add('open');
+    }
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.dropdown')) document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open'));
+    });
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10));
+  </script>
+</body>
+</html>
