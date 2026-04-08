@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crediário B2C – Track</title>
+  <link rel="icon" href="data:,">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'track-blue':      '#0066CC',
+            'track-darkblue':  '#003366',
+            'track-gray':      '#F5F7FA',
+            'track-lightblue': '#3399FF',
+            'ume-green':       '#00E88F',
+            'ume-dark':        '#1A1F2C',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      min-width: 200px;
+      z-index: 50;
+      padding: 0.4rem 0;
+      border: 1px solid #e5e7eb;
+    }
+    .dropdown-menu.open { display: block; }
+
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+    nav.scrolled { box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+
+    /* Features ticker scroll */
+    .features-track {
+      display: flex;
+      gap: 2.5rem;
+      animation: ticker 30s linear infinite;
+      width: max-content;
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .features-wrapper {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 60px, black calc(100% - 60px), transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 60px, black calc(100% - 60px), transparent);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #00E88F !important;
+      box-shadow: 0 0 0 3px rgba(0,232,143,0.15);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+  <!-- ============================
+       NAVBAR
+  ============================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-100 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html">
+          <img src="https://www.trackcr.com.br/lovable-uploads/f7889a7e-4af0-4a4f-ba6d-0390a7f56ae7.png" alt="Track" class="h-8" />
+        </a>
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="text-gray-700 hover:text-track-blue font-medium transition-colors text-sm">Início</a>
+          <div class="dropdown">
+            <button onclick="toggleDropdown(this)" class="flex items-center gap-1 text-track-blue font-semibold text-sm">
+              Soluções
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="dropdown-menu">
+              <a href="financeiro.html" class="block px-4 py-2 text-sm font-semibold text-track-blue bg-blue-50">Financeiro</a>
+              <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-track-gray hover:text-track-blue">Comercial e Vendas</a>
+              <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-track-gray hover:text-track-blue">Outras Soluções</a>
+            </div>
+          </div>
+          <a href="index.html#sobre" class="text-gray-700 hover:text-track-blue font-medium transition-colors text-sm">Sobre Nós</a>
+          <a href="index.html#contato" class="text-gray-700 hover:text-track-blue font-medium transition-colors text-sm">Contato</a>
+        </nav>
+        <div class="hidden md:block">
+          <a href="index.html#contato" class="bg-track-blue hover:bg-track-darkblue text-white font-semibold px-6 py-2.5 rounded-lg text-sm transition-colors duration-200">Fale Conosco</a>
+        </div>
+        <button class="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100" onclick="toggleMenu()">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="md:hidden border-t border-gray-100 pb-4">
+        <div class="flex flex-col gap-1 pt-3">
+          <a href="index.html" class="py-2 px-1 text-gray-700 font-medium text-sm">Início</a>
+          <a href="financeiro.html" class="py-2 px-1 text-track-blue font-semibold text-sm">Financeiro</a>
+          <a href="index.html#sobre" class="py-2 px-1 text-gray-700 font-medium text-sm">Sobre Nós</a>
+          <a href="index.html#contato" class="mt-2 bg-track-blue text-white font-semibold px-6 py-2.5 rounded-lg text-sm text-center">Fale Conosco</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="h-16 md:h-20"></div>
+
+  <!-- ============================
+       BARRA VERDE "VOLTAR"
+  ============================= -->
+  <div class="bg-ume-green px-4 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="financeiro.html" class="flex items-center gap-2 text-ume-dark font-semibold text-sm hover:opacity-80 transition-opacity">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        Voltar para opções de crediário
+      </a>
+      <span class="bg-white/30 text-ume-dark text-xs font-semibold px-3 py-1 rounded-full">Solução de Crediário B2C</span>
+    </div>
+  </div>
+
+  <!-- ============================
+       HERO
+  ============================= -->
+  <section class="bg-ume-dark text-white py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <!-- Left -->
+        <div class="space-y-6">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+            Cresça seu negócio com as
+            <span class="text-ume-green"> soluções Ume<br/>de Crediário Próprio</span>
+          </h1>
+          <p class="text-lg md:text-xl text-gray-300">
+            A melhor solução de crédito para aumentar suas vendas e fidelizar clientes, sem risco e burocracia.
+          </p>
+        </div>
+        <!-- Right: YouTube video -->
+        <div class="flex justify-center">
+          <div class="relative w-full max-w-md">
+            <div class="absolute -left-6 -top-6 w-24 h-24 bg-ume-green/10 rounded-full"></div>
+            <div class="absolute -right-6 -bottom-6 w-16 h-16 bg-ume-green/10 rounded-full"></div>
+            <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+              <iframe
+                width="100%"
+                height="315"
+                src="https://www.youtube.com/embed/rkqUXDIjYY0"
+                title="Seja parceiro Ume!"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                class="block"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FEATURES TICKER
+  ============================= -->
+  <section class="bg-ume-dark border-t border-white/10 py-5">
+    <div class="features-wrapper">
+      <div class="features-track">
+        <!-- set 1 -->
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">CRÉDITO FÁCIL E RÁPIDO</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">PARCELAMENTO QUE CABE NO BOLSO DO CLIENTE</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">SUPORTE POR APLICATIVO OU WHATSAPP</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">LIMITE DE CRÉDITO ALTO</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">TAXA COMPATÍVEL COM O MERCADO</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">VENDA PARA NEGATIVADOS</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14" stroke-linecap="round"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">PAGAMENTO EM D+2</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">APROVAÇÃO EM 03 MINUTOS</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <!-- set 2 (duplicate) -->
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">CRÉDITO FÁCIL E RÁPIDO</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">PARCELAMENTO QUE CABE NO BOLSO DO CLIENTE</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">SUPORTE POR APLICATIVO OU WHATSAPP</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">LIMITE DE CRÉDITO ALTO</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">TAXA COMPATÍVEL COM O MERCADO</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">VENDA PARA NEGATIVADOS</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14" stroke-linecap="round"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">PAGAMENTO EM D+2</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <svg class="h-5 w-5 text-ume-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span class="text-sm text-white font-medium whitespace-nowrap">APROVAÇÃO EM 03 MINUTOS</span>
+        </div>
+        <span class="text-ume-green flex-shrink-0">•</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       STATS
+  ============================= -->
+  <section class="bg-ume-dark py-16 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid grid-cols-3 gap-6 max-w-2xl mx-auto text-center">
+        <div>
+          <p class="text-ume-green text-4xl md:text-5xl font-bold mb-2">1.000.000+</p>
+          <p class="text-sm text-gray-300">Compras realizadas</p>
+        </div>
+        <div>
+          <p class="text-ume-green text-4xl md:text-5xl font-bold mb-2">1.600.000+</p>
+          <p class="text-sm text-gray-300">Usuários Ativos</p>
+        </div>
+        <div>
+          <p class="text-ume-green text-4xl md:text-5xl font-bold mb-2">6.000+</p>
+          <p class="text-sm text-gray-300">Lojas Parceiras</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       POR QUE ESCOLHER A UME?
+  ============================= -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <div class="inline-block bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium mb-5">
+          Por que escolher a UME?
+        </div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-5 text-gray-800">A solução ideal para crediário</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto">
+          Opções de crédito simples, flexíveis e transparentes para cada compra e momento de vida. Garantimos que você tenha sempre o produto que mais se adapta à sua realidade.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Sem Risco -->
+        <div class="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div class="bg-ume-green/10 w-14 h-14 rounded-full flex items-center justify-center mb-5">
+            <svg class="h-7 w-7 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2 text-gray-800">Sem Risco</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">O risco da operação é totalmente da Ume.</p>
+        </div>
+
+        <!-- Integração Facilitada -->
+        <div class="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div class="bg-ume-green/10 w-14 h-14 rounded-full flex items-center justify-center mb-5">
+            <svg class="h-7 w-7 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2 text-gray-800">Integração Facilitada</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Baixa necessidade de configuração com início de operação imediata.</p>
+        </div>
+
+        <!-- Experiência Incrível -->
+        <div class="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div class="bg-ume-green/10 w-14 h-14 rounded-full flex items-center justify-center mb-5">
+            <svg class="h-7 w-7 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2 text-gray-800">Experiência Incrível</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Melhor experiência de compra e venda, que se integra ao processo de checkout do caixa.</p>
+        </div>
+
+        <!-- Parcelamento sem Cartão -->
+        <div class="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div class="bg-ume-green/10 w-14 h-14 rounded-full flex items-center justify-center mb-5">
+            <svg class="h-7 w-7 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2 text-gray-800">Parcelamento sem Cartão</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Parcele o pagamento em até 10x sem precisar de cartão de crédito.</p>
+        </div>
+
+        <!-- Central de Vendas -->
+        <div class="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div class="bg-ume-green/10 w-14 h-14 rounded-full flex items-center justify-center mb-5">
+            <svg class="h-7 w-7 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <line x1="18" y1="20" x2="18" y2="10" stroke-linecap="round"/>
+              <line x1="12" y1="20" x2="12" y2="4" stroke-linecap="round"/>
+              <line x1="6"  y1="20" x2="6"  y2="14" stroke-linecap="round"/>
+              <line x1="2"  y1="20" x2="22" y2="20" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2 text-gray-800">Central de Vendas</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Ferramenta de gestão e conversão para acompanhar seus resultados em tempo real.</p>
+        </div>
+
+        <!-- Rápida Aprovação -->
+        <div class="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div class="bg-ume-green/10 w-14 h-14 rounded-full flex items-center justify-center mb-5">
+            <svg class="h-7 w-7 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2 text-gray-800">Rápida Aprovação</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Clientes aprovados em até 3 minutos apenas com documento e celular.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       UME PARA CLIENTES
+  ============================= -->
+  <section class="py-16 bg-ume-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">Ume para clientes</h2>
+        <p class="text-gray-300">Conheça como a <span class="text-ume-green font-semibold">UME</span> funciona para consumidores</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+
+        <!-- Card 1 -->
+        <div class="bg-white/5 border border-gray-700 rounded-xl p-6 hover:border-ume-green/50 transition-all">
+          <div class="bg-ume-green/20 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+            <svg class="h-6 w-6 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2 text-white">Ser cliente Ume é muito fácil</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">Vá até uma loja da rede Ume e faça sua avaliação em menos de 3 minutos apenas com documento de identidade e celular. Clientes aprovados recebem um limite de crédito que podem usar na hora.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white/5 border border-gray-700 rounded-xl p-6 hover:border-ume-green/50 transition-all">
+          <div class="bg-ume-green/20 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+            <svg class="h-6 w-6 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2 text-white">Como pagar com Ume</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">Em lojas da Rede Ume: avise no caixa que deseja pagar com a Ume, selecione o parcelamento que cabe no bolso do cliente, e confirme a transação.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white/5 border border-gray-700 rounded-xl p-6 hover:border-ume-green/50 transition-all">
+          <div class="bg-ume-green/20 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+            <svg class="h-6 w-6 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2 text-white">Tudo o que você precisa está no App</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">Gerencie todas as suas compras e acesse benefícios exclusivos no App Ume. Consulte seu limite, acompanhe suas compras, pague suas parcelas e confira as lojas parceiras.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white/5 border border-gray-700 rounded-xl p-6 hover:border-ume-green/50 transition-all">
+          <div class="bg-ume-green/20 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+            <svg class="h-6 w-6 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2 text-white">Crédito em Lojas Parceiras</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">Utilize seu crédito Ume em qualquer uma das nossas lojas parceiras. Tenha acesso a milhares de produtos e serviços com as mesmas condições facilitadas.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       QUERO SER UME — FORMULÁRIO
+  ============================= -->
+  <section id="contato" class="py-16 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start max-w-5xl mx-auto">
+
+        <!-- Left: benefícios -->
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Entre em contato</h2>
+          <h3 class="text-2xl font-bold text-ume-dark mb-4">Quero ser UME</h3>
+          <p class="text-gray-600 mb-8 leading-relaxed">
+            Preencha o formulário ao lado para solicitar o sistema de crediário próprio e começar a vender mais com a UME.
+          </p>
+          <div class="space-y-5">
+            <div class="flex items-start gap-3">
+              <div class="bg-green-100 rounded-full p-1 flex-shrink-0 mt-0.5">
+                <svg class="h-4 w-4 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900 text-sm">Aprovação rápida</p>
+                <p class="text-sm text-gray-600">Receba sua resposta em até 24 horas úteis</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-green-100 rounded-full p-1 flex-shrink-0 mt-0.5">
+                <svg class="h-4 w-4 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900 text-sm">Suporte dedicado</p>
+                <p class="text-sm text-gray-600">Equipe pronta para te ajudar em todas as etapas</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-green-100 rounded-full p-1 flex-shrink-0 mt-0.5">
+                <svg class="h-4 w-4 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900 text-sm">Sem burocracia</p>
+                <p class="text-sm text-gray-600">Processo simplificado para implementação rápida</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-green-100 rounded-full p-1 flex-shrink-0 mt-0.5">
+                <svg class="h-4 w-4 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900 text-sm">Aumento de vendas</p>
+                <p class="text-sm text-gray-600">Incremente seu faturamento em até 30%</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-green-100 rounded-full p-1 flex-shrink-0 mt-0.5">
+                <svg class="h-4 w-4 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900 text-sm">Zero risco de inadimplência</p>
+                <p class="text-sm text-gray-600">Todo risco de crédito é assumido pela UME</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-green-100 rounded-full p-1 flex-shrink-0 mt-0.5">
+                <svg class="h-4 w-4 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900 text-sm">Fidelização de clientes</p>
+                <p class="text-sm text-gray-600">Maior taxa de retorno para novas compras</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-green-100 rounded-full p-1 flex-shrink-0 mt-0.5">
+                <svg class="h-4 w-4 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900 text-sm">Treinamento completo</p>
+                <p class="text-sm text-gray-600">Capacitação para sua equipe utilizar o sistema</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-green-100 rounded-full p-1 flex-shrink-0 mt-0.5">
+                <svg class="h-4 w-4 text-ume-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900 text-sm">Dashboard analítico</p>
+                <p class="text-sm text-gray-600">Acompanhe suas vendas e resultados em tempo real</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Formulário -->
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+          <h3 class="text-xl font-bold text-gray-900 mb-6">Preencha seus dados</h3>
+          <form id="ume-form" onsubmit="handleUmeSubmit(event)">
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Nome completo <span class="text-red-500">*</span></label>
+                <input type="text" placeholder="Seu nome completo" required
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm placeholder-gray-400 transition-all"/>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Nome da empresa</label>
+                <input type="text" placeholder="Sua empresa"
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm placeholder-gray-400 transition-all"/>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Segmento</label>
+                <select class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-700 transition-all bg-white">
+                  <option value="" disabled selected>Ex: Varejo, Serviços, Saúde</option>
+                  <option>Varejo</option>
+                  <option>Serviços</option>
+                  <option>Saúde</option>
+                  <option>Educação</option>
+                  <option>Alimentação</option>
+                  <option>Outros</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Número de filiais</label>
+                <select class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-700 transition-all bg-white">
+                  <option value="" disabled selected>Ex: 1, 5, 10+</option>
+                  <option>1</option>
+                  <option>2 a 5</option>
+                  <option>6 a 10</option>
+                  <option>Mais de 10</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Faturamento</label>
+                <select class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-700 transition-all bg-white">
+                  <option value="" disabled selected>Ex: 10-50K, 50-100K, 100K+</option>
+                  <option>Até R$ 10 mil</option>
+                  <option>R$ 10 mil a R$ 50 mil</option>
+                  <option>R$ 50 mil a R$ 100 mil</option>
+                  <option>Acima de R$ 100 mil</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Cidade</label>
+                  <input type="text" placeholder="Sua cidade"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm placeholder-gray-400 transition-all"/>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Estado</label>
+                  <input type="text" placeholder="Seu estado"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm placeholder-gray-400 transition-all"/>
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Telefone <span class="text-red-500">*</span></label>
+                <input type="tel" placeholder="(00) 00000-0000" required
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm placeholder-gray-400 transition-all"/>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">E-mail <span class="text-red-500">*</span></label>
+                <input type="email" placeholder="seu@email.com" required
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm placeholder-gray-400 transition-all"/>
+              </div>
+              <button type="submit"
+                class="w-full bg-ume-green hover:bg-green-400 text-ume-dark font-bold py-4 px-6 rounded-xl text-sm transition-colors duration-200 flex items-center justify-center gap-2 mt-2">
+                Solicitar crediário próprio
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+              <p class="text-xs text-gray-400 text-center">Ao enviar, você concorda com nossa <a href="#" class="text-track-blue hover:underline">Política de Privacidade</a></p>
+            </div>
+          </form>
+          <div id="ume-success" class="hidden mt-4 p-4 bg-green-50 border border-green-200 rounded-xl text-green-700 text-sm text-center font-medium">
+            ✓ Solicitação enviada! Entraremos em contato em até 24 horas úteis.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOOTER
+  ============================= -->
+  <footer class="bg-track-darkblue text-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 py-16">
+        <div class="space-y-4">
+          <p class="text-2xl font-bold text-center tracking-widest">TRACK</p>
+          <p class="text-gray-300 text-sm text-center">Antecipamos o futuro da sua empresa com inovação.</p>
+          <div class="flex gap-4 justify-center">
+            <a href="https://www.instagram.com/tracksolucoes?igsh=bDU4MzEzNWZvb3hq" target="_blank" class="text-gray-300 hover:text-track-lightblue transition-colors">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/65470707/" target="_blank" class="text-gray-300 hover:text-track-lightblue transition-colors">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-base font-semibold mb-6">Links Rápidos</h4>
+          <ul class="space-y-3">
+            <li><a href="index.html" class="text-gray-300 hover:text-white text-sm transition-colors">Início</a></li>
+            <li><a href="index.html#sobre" class="text-gray-300 hover:text-white text-sm transition-colors">Sobre Nós</a></li>
+            <li><a href="financeiro.html" class="text-white text-sm font-semibold">Soluções Financeiras</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-base font-semibold mb-6">Contato</h4>
+          <ul class="space-y-3">
+            <li class="text-gray-300 text-sm">Florianópolis e Brusque - SC</li>
+            <li><a href="https://wa.me/5548999155655" target="_blank" class="text-gray-300 hover:text-white text-sm">(48) 99915-5655</a></li>
+            <li><a href="https://wa.me/5547996085000" target="_blank" class="text-gray-300 hover:text-white text-sm">(47) 99608-5000</a></li>
+            <li><a href="mailto:track@trackcr.com.br" class="text-gray-300 hover:text-white text-sm">track@trackcr.com.br</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-gray-400 text-sm">© 2026 Track. Todos os direitos reservados.</p>
+        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Política de Privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp float -->
+  <a href="https://wa.me/5548999155655" target="_blank"
+    class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white rounded-full w-14 h-14 flex items-center justify-center shadow-xl transition-all duration-300 hover:scale-110 z-50">
+    <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+    });
+    function toggleDropdown(btn) {
+      const menu = btn.nextElementSibling;
+      const isOpen = menu.classList.contains('open');
+      document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open'));
+      if (!isOpen) menu.classList.add('open');
+    }
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open'));
+      }
+    });
+    function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('open'); }
+
+    function handleUmeSubmit(e) {
+      e.preventDefault();
+      const s = document.getElementById('ume-success');
+      s.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => s.classList.add('hidden'), 6000);
+    }
+  </script>
+</body>
+</html>

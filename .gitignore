@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+app_bundle.js
+style_source.css
+index_source.html

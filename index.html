@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track - Soluções Inovadoras para sua Empresa</title>
+  <meta name="description" content="Track - Soluções Inovadoras para sua Empresa" />
+  <link rel="icon" href="data:,">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'track-blue':      '#0066CC',
+            'track-darkblue':  '#003366',
+            'track-gray':      '#F5F7FA',
+            'track-lightblue': '#3399FF',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in  { animation: fadeIn  0.7s ease forwards; }
+    .animate-slide-up { animation: slideUp 0.9s ease forwards; }
+
+    /* Clients infinite scroll */
+    .clients-track {
+      display: flex;
+      gap: 1.5rem;
+      animation: marquee 24s linear infinite;
+      width: max-content;
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .clients-wrapper {
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 80px, black calc(100% - 80px), transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 80px, black calc(100% - 80px), transparent);
+    }
+
+    /* Dropdown */
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      min-width: 200px;
+      z-index: 50;
+      padding: 0.4rem 0;
+      border: 1px solid #e5e7eb;
+    }
+    .dropdown-menu.open { display: block; }
+
+    /* Mobile menu */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    /* Navbar scroll shadow */
+    nav.scrolled { box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+
+    /* Form focus */
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #0066cc !important;
+      box-shadow: 0 0 0 3px rgba(0,102,204,0.12);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+  <!-- ============================
+       NAVBAR
+  ============================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-100 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+
+        <!-- Logo -->
+        <a href="#inicio" onclick="closeMenu()">
+          <img src="https://www.trackcr.com.br/lovable-uploads/f7889a7e-4af0-4a4f-ba6d-0390a7f56ae7.png"
+               alt="Track" class="h-8" />
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#inicio" class="text-gray-700 hover:text-track-blue font-medium transition-colors text-sm">Início</a>
+
+          <div class="dropdown">
+            <button onclick="toggleDropdown(this)" class="flex items-center gap-1 text-gray-700 hover:text-track-blue font-medium transition-colors text-sm">
+              Soluções
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="dropdown-menu">
+              <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-track-gray hover:text-track-blue transition-colors">Financeiro</a>
+              <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-track-gray hover:text-track-blue transition-colors">Comercial e Vendas</a>
+              <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-track-gray hover:text-track-blue transition-colors">Outras Soluções</a>
+            </div>
+          </div>
+
+          <a href="#noticias" class="text-gray-700 hover:text-track-blue font-medium transition-colors text-sm">Notícias</a>
+          <button onclick="goTo('sobre')" class="text-gray-700 hover:text-track-blue font-medium transition-colors text-sm">Sobre Nós</button>
+          <button onclick="goTo('contato')" class="text-gray-700 hover:text-track-blue font-medium transition-colors text-sm">Contato</button>
+        </nav>
+
+        <!-- CTA -->
+        <div class="hidden md:block">
+          <button onclick="goTo('contato')"
+            class="bg-track-blue hover:bg-track-darkblue text-white font-semibold px-6 py-2.5 rounded-lg text-sm transition-colors duration-200">
+            Fale Conosco
+          </button>
+        </div>
+
+        <!-- Hamburger -->
+        <button id="ham-btn" class="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100" onclick="toggleMenu()">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="md:hidden border-t border-gray-100 pb-4">
+        <div class="flex flex-col gap-1 pt-3">
+          <a href="#inicio" onclick="closeMenu()" class="py-2 px-1 text-gray-700 hover:text-track-blue font-medium text-sm">Início</a>
+          <button onclick="toggleSolucoes()" class="py-2 px-1 text-gray-700 hover:text-track-blue font-medium text-sm text-left flex items-center gap-1">
+            Soluções <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="mobile-solucoes" class="hidden pl-4 flex flex-col gap-1">
+            <a href="#" onclick="closeMenu()" class="py-1.5 text-sm text-gray-600 hover:text-track-blue">Financeiro</a>
+            <a href="#" onclick="closeMenu()" class="py-1.5 text-sm text-gray-600 hover:text-track-blue">Comercial e Vendas</a>
+            <a href="#" onclick="closeMenu()" class="py-1.5 text-sm text-gray-600 hover:text-track-blue">Outras Soluções</a>
+          </div>
+          <button onclick="goTo('sobre');closeMenu()" class="py-2 px-1 text-gray-700 hover:text-track-blue font-medium text-sm text-left">Sobre Nós</button>
+          <button onclick="goTo('contato');closeMenu()" class="py-2 px-1 text-gray-700 hover:text-track-blue font-medium text-sm text-left">Contato</button>
+          <button onclick="goTo('contato');closeMenu()"
+            class="mt-2 bg-track-blue text-white font-semibold px-6 py-2.5 rounded-lg text-sm text-center">
+            Fale Conosco
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Spacer -->
+  <div class="h-16 md:h-20"></div>
+
+  <!-- ============================
+       HERO
+  ============================= -->
+  <section id="inicio" class="bg-gradient-to-r from-track-darkblue to-track-blue text-white py-20 md:py-32">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6 animate-fade-in">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+            Transformando negócios com tecnologia inteligente
+          </h1>
+          <p class="text-lg md:text-xl text-blue-100">
+            Soluções completas para gestão empresarial que impulsionam o crescimento da sua empresa.
+          </p>
+        </div>
+        <div class="hidden md:block animate-slide-up">
+          <div class="relative">
+            <div class="absolute -top-10 -left-10 w-20 h-20 bg-blue-300/20 rounded-full"></div>
+            <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-blue-300/10 rounded-full"></div>
+            <div class="relative z-10 p-6">
+              <img src="https://www.trackcr.com.br/lovable-uploads/4ebbc304-c811-40fd-afdb-e5734213da82.png"
+                   alt="Tecnologia Digital Global"
+                   class="w-full h-auto rounded drop-shadow-2xl" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       NOSSAS SOLUÇÕES
+  ============================= -->
+  <section id="solucoes" class="py-12 md:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10 md:mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4 text-track-darkblue">Nossas Soluções</h2>
+          <p class="text-lg md:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
+            Escolha a solução ideal para transformar seu negócio com tecnologia e inovação
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+          <!-- Financeiro -->
+          <div class="bg-white rounded-lg shadow-lg p-6 transition-transform duration-300 hover:-translate-y-2">
+            <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+              <svg class="h-8 w-8 text-track-blue" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                <line x1="1" y1="10" x2="23" y2="10"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-gray-900">Financeiro</h3>
+            <p class="text-gray-600 mb-5">Soluções completas de crediário B2B e B2C para facilitar suas vendas</p>
+            <a href="#" class="flex items-center text-track-blue font-medium hover:text-track-darkblue transition-colors text-sm">
+              Saiba mais
+              <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- Comercial e Vendas -->
+          <div class="bg-white rounded-lg shadow-lg p-6 transition-transform duration-300 hover:-translate-y-2">
+            <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+              <svg class="h-8 w-8 text-track-blue" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6" stroke-linecap="round"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 10a4 4 0 01-8 0"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-gray-900">Comercial e Vendas</h3>
+            <p class="text-gray-600 mb-5">Unifique canais de atendimento e potencialize suas vendas</p>
+            <a href="#" class="flex items-center text-track-blue font-medium hover:text-track-darkblue transition-colors text-sm">
+              Saiba mais
+              <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- Outras Soluções -->
+          <div class="bg-white rounded-lg shadow-lg p-6 transition-transform duration-300 hover:-translate-y-2">
+            <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+              <svg class="h-8 w-8 text-track-blue" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-gray-900">Outras Soluções</h3>
+            <p class="text-gray-600 mb-5">Explore nossa gama completa de serviços tecnológicos</p>
+            <a href="#" class="flex items-center text-track-blue font-medium hover:text-track-darkblue transition-colors text-sm">
+              Saiba mais
+              <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       POR QUE A TRACK?
+  ============================= -->
+  <section id="sobre" class="py-12 md:py-16 bg-track-gray">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10 md:mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4 text-track-darkblue">Por que escolher a Track?</h2>
+          <p class="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto">
+            Antecipamos o futuro da sua empresa com soluções inovadoras e tecnologia de ponta
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+          <!-- Tecnologia Avançada -->
+          <div class="bg-white rounded-xl p-6 md:p-8 text-center transition-all duration-300 hover:shadow-lg hover:scale-105">
+            <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg class="h-8 w-8 text-track-blue" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <rect x="3" y="11" width="18" height="10" rx="2"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 11V7a2 2 0 114 0v4"/>
+                <circle cx="8.5" cy="16.5" r="1" fill="currentColor" stroke="none"/>
+                <circle cx="15.5" cy="16.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-track-blue">Tecnologia Avançada</h3>
+            <p class="text-gray-600 leading-relaxed">Utilizamos as mais modernas tecnologias para criar soluções eficientes e escaláveis.</p>
+          </div>
+
+          <!-- Atendimento Personalizado -->
+          <div class="bg-white rounded-xl p-6 md:p-8 text-center transition-all duration-300 hover:shadow-lg hover:scale-105">
+            <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg class="h-8 w-8 text-track-blue" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-track-blue">Atendimento Personalizado</h3>
+            <p class="text-gray-600 leading-relaxed">Nossa equipe especializada oferece suporte dedicado para atender suas necessidades específicas.</p>
+          </div>
+
+          <!-- Resultados Comprovados -->
+          <div class="bg-white rounded-xl p-6 md:p-8 text-center transition-all duration-300 hover:shadow-lg hover:scale-105">
+            <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg class="h-8 w-8 text-track-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <line x1="18" y1="20" x2="18" y2="10" stroke-linecap="round"/>
+                <line x1="12" y1="20" x2="12" y2="4" stroke-linecap="round"/>
+                <line x1="6"  y1="20" x2="6"  y2="14" stroke-linecap="round"/>
+                <line x1="2"  y1="20" x2="22" y2="20" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-track-blue">Resultados Comprovados</h3>
+            <p class="text-gray-600 leading-relaxed">Histórico de sucesso com empresas de diversos segmentos e portes.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       NOSSO TIME
+  ============================= -->
+  <section id="time" class="py-12 md:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10 md:mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4 text-track-darkblue">Nosso time</h2>
+          <p class="max-w-2xl mx-auto text-gray-600 leading-relaxed">
+            Temos uma variedade de ferramentas e tecnologias para otimizar, impulsionar e aumentar o faturamento das empresas. Soluções em crediário, crédito e cobrança, marketing, análises em big data, inteligência artificial, multicanal de atendimento, otimização de conversação, automação de vendas e muito mais.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+
+          <div class="bg-gray-100 rounded-lg p-6 flex flex-col items-center text-center">
+            <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg mb-4">
+              <img src="https://www.trackcr.com.br/lovable-uploads/0e9a433b-2e2d-45de-b484-21caef826365.png"
+                   alt="Aldo da Rocha Junior" class="w-full h-full object-cover" />
+            </div>
+            <h3 class="text-xl font-bold mb-1">Aldo da Rocha Junior</h3>
+            <p class="text-gray-600 text-sm">Chief Executive Officer</p>
+          </div>
+
+          <div class="bg-gray-100 rounded-lg p-6 flex flex-col items-center text-center">
+            <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg mb-4">
+              <img src="https://www.trackcr.com.br/lovable-uploads/e9104730-588a-4403-b3e9-d91fd9ac8932.png"
+                   alt="Nei Luiz da Silva Junior" class="w-full h-full object-cover" />
+            </div>
+            <h3 class="text-xl font-bold mb-1">Nei Luiz da Silva Junior</h3>
+            <p class="text-gray-600 text-sm">Chief Operation Officer</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       CLIENTES
+  ============================= -->
+  <section id="clientes" class="py-16 bg-blue-50">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3 text-track-darkblue">Nossos Clientes</h2>
+        <p class="text-gray-600">Mais de <span class="font-bold text-track-blue">45 empresas</span> confiam nas soluções da Track</p>
+      </div>
+
+      <!-- Logo carousel (empresas com logo próprio) -->
+      <div class="clients-wrapper py-4">
+        <div class="clients-track">
+          <!-- set 1 -->
+          <div class="flex-shrink-0 bg-white rounded-xl px-8 py-5 shadow-sm flex flex-col items-center gap-2 min-w-[160px]">
+            <img src="https://www.trackcr.com.br/lovable-uploads/b09cd3b9-9957-449b-83b6-7c6b275edbf9.png" alt="iFood" class="h-14 object-contain" />
+            <span class="text-xs font-semibold text-gray-700">iFood</span>
+          </div>
+          <div class="flex-shrink-0 bg-white rounded-xl px-8 py-5 shadow-sm flex flex-col items-center gap-2 min-w-[160px]">
+            <img src="https://www.trackcr.com.br/lovable-uploads/03f04a9a-35bd-4d2d-9bc3-864729dcd5be.png" alt="Grupo Metalnox" class="h-14 object-contain" />
+            <span class="text-xs font-semibold text-gray-700">Grupo Metalnox</span>
+          </div>
+          <div class="flex-shrink-0 bg-white rounded-xl px-8 py-5 shadow-sm flex flex-col items-center gap-2 min-w-[160px]">
+            <img src="https://www.trackcr.com.br/lovable-uploads/3beb9732-62e1-4d97-9c8f-e072db582a91.png" alt="CIMED" class="h-14 object-contain" />
+            <span class="text-xs font-semibold text-gray-700">CIMED</span>
+          </div>
+          <div class="flex-shrink-0 bg-white rounded-xl px-8 py-5 shadow-sm flex flex-col items-center gap-2 min-w-[160px]">
+            <img src="https://www.trackcr.com.br/lovable-uploads/c598cf15-1004-474c-ba54-1321e2ff3d16.png" alt="Marest Distribuidora" class="h-14 object-contain" />
+            <span class="text-xs font-semibold text-gray-700">Marest</span>
+          </div>
+          <div class="flex-shrink-0 bg-white rounded-xl px-8 py-5 shadow-sm flex flex-col items-center gap-2 min-w-[160px]">
+            <img src="https://www.trackcr.com.br/lovable-uploads/e0cf1cab-8554-4198-9910-dba93c67a2b7.png" alt="Lepper" class="h-14 object-contain" />
+            <span class="text-xs font-semibold text-gray-700">Lepper</span>
+          </div>
+          <div class="flex-shrink-0 bg-white rounded-xl px-8 py-5 shadow-sm flex flex-col items-center gap-2 min-w-[160px]">
+            <img src="https://www.trackcr.com.br/lovable-uploads/33f0a984-8b26-4432-a687-22f45e89f5e7.png" alt="Tigre" class="h-14 object-contain" />
+            <span class="text-xs font-semibold text-gray-700">Tigre</span>
+          </div>
+          <!-- set 2 (duplicate) -->
+          <div class="flex-shrink-0 bg-white rounded-xl px-8 py-5 shadow-sm flex flex-col items-center gap-2 min-w-[160px]">
+            <img src="https://www.trackcr.com.br/lovable-uploads/b09cd3b9-9957-449b-83b6-7c6b275edbf9.png" alt="iFood" class="h-14 object-contain" />
+            <span class="text-xs font-semibold text-gray-700">iFood</span>
+          </div>
+          <div class="flex-shrink-0 bg-white rounded-xl px-8 py-5 shadow-sm flex flex-col items-center gap-2 min-w-[160px]">
+            <img src="https://www.trackcr.com.br/lovable-uploads/03f04a9a-35bd-4d2d-9bc3-864729dcd5be.png" alt="Grupo Metalnox" class="h-14 object-contain" />
+            <span class="text-xs font-semibold text-gray-700">Grupo Metalnox</span>
+          </div>
+          <div class="flex-shrink-0 bg-white rounded-xl px-8 py-5 shadow-sm flex flex-col items-center gap-2 min-w-[160px]">
+            <img src="https://www.trackcr.com.br/lovable-uploads/3beb9732-62e1-4d97-9c8f-e072db582a91.png" alt="CIMED" class="h-14 object-contain" />
+            <span class="text-xs font-semibold text-gray-700">CIMED</span>
+          </div>
+          <div class="flex-shrink-0 bg-white rounded-xl px-8 py-5 shadow-sm flex flex-col items-center gap-2 min-w-[160px]">
+            <img src="https://www.trackcr.com.br/lovable-uploads/c598cf15-1004-474c-ba54-1321e2ff3d16.png" alt="Marest Distribuidora" class="h-14 object-contain" />
+            <span class="text-xs font-semibold text-gray-700">Marest</span>
+          </div>
+          <div class="flex-shrink-0 bg-white rounded-xl px-8 py-5 shadow-sm flex flex-col items-center gap-2 min-w-[160px]">
+            <img src="https://www.trackcr.com.br/lovable-uploads/e0cf1cab-8554-4198-9910-dba93c67a2b7.png" alt="Lepper" class="h-14 object-contain" />
+            <span class="text-xs font-semibold text-gray-700">Lepper</span>
+          </div>
+          <div class="flex-shrink-0 bg-white rounded-xl px-8 py-5 shadow-sm flex flex-col items-center gap-2 min-w-[160px]">
+            <img src="https://www.trackcr.com.br/lovable-uploads/33f0a984-8b26-4432-a687-22f45e89f5e7.png" alt="Tigre" class="h-14 object-contain" />
+            <span class="text-xs font-semibold text-gray-700">Tigre</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid de todos os clientes -->
+      <div class="mt-10 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Havan</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Granado</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Realme</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">UNIFIQUE</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">ACATE</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Coruripe</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">FCDL</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Hiper/Stone</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Comm Center</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Ibagy</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Real Vidros</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">TAF</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">DMuller</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Mini Preço</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Energitrafo</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Forauto</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Nautika</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Mafratex</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Hiper Têxtil</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Renaux View</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Neocredit</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Siemsen</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Lojas Emes</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">GF Pneus</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Re Tintas</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Transben</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Margex</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Danki Code</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">MIRINDOSUL</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Hennings</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Gráfica 43</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Tecno Máquinas</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Oppo Imóveis</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Pedidos 10</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Frumar</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Biegai</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Achei Troféus</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Maffini</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Belletonn</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Redux</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">IVS</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Paraíso Calçados</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Crispim Calçados</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Espaço Kids</span></div>
+        <div class="bg-white rounded-lg px-3 py-3 shadow-sm text-center hover:shadow-md transition-shadow"><span class="text-xs font-semibold text-gray-700">Triche</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       NOTÍCIAS & INSIGHTS
+  ============================= -->
+  <section id="noticias" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <div class="inline-block bg-blue-100 text-track-blue px-4 py-2 rounded-full text-sm font-medium mb-5">IA & Inovação</div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-track-darkblue">Notícias & Insights</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto">Acompanhe as últimas tendências em Inteligência Artificial, crédito e tecnologia no cenário global</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Artigo 1 -->
+        <article class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow group">
+          <div class="bg-gradient-to-r from-track-darkblue to-track-blue h-48 flex items-center justify-center p-6">
+            <div class="text-center">
+              <div class="bg-white/20 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3">
+                <svg class="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <span class="text-white/80 text-xs font-medium">Emirados Árabes</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="bg-blue-50 text-track-blue text-xs font-semibold px-2 py-1 rounded">IA Soberana</span>
+              <span class="text-xs text-gray-400">07 Abr 2026</span>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2 group-hover:text-track-blue transition-colors">Emirados Árabes lançam modelo de IA soberano com 70 bilhões de parâmetros</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-4">A MBZUAI apresentou o K2 Think V2, primeiro modelo de IA totalmente soberano do Golfo, reduzindo alucinações de 89% para 52% e ampliando o raciocínio contextual.</p>
+            <a href="noticias.html" class="text-track-blue text-sm font-semibold hover:text-track-darkblue transition-colors flex items-center gap-1">
+              Ler mais <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Artigo 2 -->
+        <article class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow group">
+          <div class="bg-gradient-to-r from-blue-600 to-blue-400 h-48 flex items-center justify-center p-6">
+            <div class="text-center">
+              <div class="bg-white/20 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3">
+                <svg class="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <span class="text-white/80 text-xs font-medium">Europa</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="bg-blue-50 text-track-blue text-xs font-semibold px-2 py-1 rounded">Fintech</span>
+              <span class="text-xs text-gray-400">07 Abr 2026</span>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2 group-hover:text-track-blue transition-colors">75% dos líderes financeiros europeus veem IA como questão de sobrevivência</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-4">Pesquisa Bloomberg revela que maioria dos executivos europeus acredita que não adotar IA pode resultar em perda direta de lucratividade ou obsolescência organizacional.</p>
+            <a href="noticias.html" class="text-track-blue text-sm font-semibold hover:text-track-darkblue transition-colors flex items-center gap-1">
+              Ler mais <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Artigo 3 -->
+        <article class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow group">
+          <div class="bg-gradient-to-r from-indigo-600 to-purple-500 h-48 flex items-center justify-center p-6">
+            <div class="text-center">
+              <div class="bg-white/20 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3">
+                <svg class="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <span class="text-white/80 text-xs font-medium">Tendências 2026</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="bg-purple-50 text-purple-700 text-xs font-semibold px-2 py-1 rounded">IA Agêntica</span>
+              <span class="text-xs text-gray-400">07 Abr 2026</span>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2 group-hover:text-track-blue transition-colors">IA Agêntica: sistemas autônomos que decidem e agem sem intervenção humana</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-4">2026 marca a era da IA agêntica — sistemas inteligentes que interpretam dados, tomam decisões e executam workflows completos. Scoring de crédito com IA é agora 35% mais preciso.</p>
+            <a href="noticias.html" class="text-track-blue text-sm font-semibold hover:text-track-darkblue transition-colors flex items-center gap-1">
+              Ler mais <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+      <div class="text-center mt-10">
+        <a href="noticias.html" class="inline-flex items-center gap-2 bg-track-blue hover:bg-track-darkblue text-white font-semibold px-8 py-3 rounded-lg text-sm transition-colors duration-200">
+          Ver todas as notícias
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FALE CONOSCO
+  ============================= -->
+  <section id="contato" class="py-16 md:py-20 bg-track-gray">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-track-darkblue">Fale Conosco</h2>
+        <p class="max-w-2xl mx-auto text-gray-600">
+          Estamos à disposição para esclarecer suas dúvidas e apresentar as melhores soluções para o seu negócio.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+
+        <!-- Formulário -->
+        <div class="bg-white rounded-xl shadow-sm p-8">
+          <h3 class="text-xl font-bold mb-6 text-track-darkblue">Envie uma mensagem</h3>
+          <form id="contact-form" onsubmit="handleSubmit(event)">
+            <div class="space-y-5">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Nome completo <span class="text-red-500">*</span></label>
+                <input type="text" placeholder="Seu nome" required
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 placeholder-gray-400 transition-all" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">E-mail <span class="text-red-500">*</span></label>
+                <input type="email" placeholder="Seu e-mail" required
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 placeholder-gray-400 transition-all" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Telefone</label>
+                <input type="tel" placeholder="Seu telefone"
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 placeholder-gray-400 transition-all" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Empresa</label>
+                <input type="text" placeholder="Sua empresa"
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 placeholder-gray-400 transition-all" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Mensagem <span class="text-red-500">*</span></label>
+                <textarea rows="4" placeholder="Como podemos ajudar?" required
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 placeholder-gray-400 resize-none transition-all"></textarea>
+              </div>
+              <button type="submit"
+                class="w-full bg-track-blue hover:bg-track-darkblue text-white font-semibold py-3 px-6 rounded-lg text-sm transition-colors duration-200 flex items-center justify-center gap-2">
+                Enviar mensagem
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13" stroke-linecap="round" stroke-linejoin="round"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+          <div id="form-success" class="hidden mt-4 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm text-center">
+            ✓ Mensagem enviada! Entraremos em contato em breve.
+          </div>
+        </div>
+
+        <!-- Informações de Contato -->
+        <div class="bg-track-blue rounded-xl p-8 text-white">
+          <h3 class="text-xl font-bold mb-3">Informações de Contato</h3>
+          <p class="text-blue-100 text-sm mb-8 leading-relaxed">
+            Estamos à disposição para esclarecer suas dúvidas e apresentar as melhores soluções para o seu negócio.
+          </p>
+          <div class="space-y-6">
+
+            <div class="flex items-start gap-4">
+              <div class="bg-white/10 rounded-full p-2.5 flex-shrink-0">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-sm mb-0.5">Endereço</p>
+                <p class="text-blue-100 text-sm">Florianópolis e Brusque - SC - Brasil</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="bg-white/10 rounded-full p-2.5 flex-shrink-0">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-sm mb-0.5">Telefone</p>
+                <a href="https://wa.me/5548999155655" target="_blank" class="block text-blue-100 hover:text-white text-sm transition-colors">(48) 99915-5655</a>
+                <a href="https://wa.me/5547996085000" target="_blank" class="block text-blue-100 hover:text-white text-sm transition-colors">(47) 99608-5000</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="bg-white/10 rounded-full p-2.5 flex-shrink-0">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-sm mb-0.5">E-mail</p>
+                <a href="mailto:track@trackcr.com.br" class="text-blue-100 hover:text-white text-sm transition-colors">track@trackcr.com.br</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="bg-white/10 rounded-full p-2.5 flex-shrink-0">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-sm mb-0.5">Horário de atendimento</p>
+                <p class="text-blue-100 text-sm">Segunda à Sexta: 9h às 18h</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOOTER
+  ============================= -->
+  <footer class="bg-track-darkblue text-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 py-16">
+
+        <div class="space-y-4">
+          <p class="text-2xl font-bold text-center tracking-widest">TRACK</p>
+          <p class="text-gray-300 text-sm text-center">Antecipamos o futuro da sua empresa com inovação.</p>
+          <div class="flex gap-4 justify-center">
+            <a href="https://www.instagram.com/tracksolucoes?igsh=bDU4MzEzNWZvb3hq" target="_blank" rel="noopener noreferrer"
+              class="text-gray-300 hover:text-track-lightblue transition-colors" aria-label="Instagram da Track">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/company/65470707/" target="_blank" rel="noopener noreferrer"
+              class="text-gray-300 hover:text-track-lightblue transition-colors" aria-label="LinkedIn da Track">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-base font-semibold mb-6">Links Rápidos</h4>
+          <ul class="space-y-3">
+            <li><a href="#inicio" class="text-gray-300 hover:text-white text-sm transition-colors">Início</a></li>
+            <li><a href="#sobre" class="text-gray-300 hover:text-white text-sm transition-colors">Sobre Nós</a></li>
+            <li><a href="#solucoes" class="text-gray-300 hover:text-white text-sm transition-colors">Nossos Serviços</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white text-sm transition-colors">Soluções Financeiras</a></li>
+          </ul>
+          <div class="mt-6 space-y-1">
+            <p class="text-sm font-semibold text-gray-300">Horário de atendimento:</p>
+            <p class="text-sm text-gray-400">Segunda à Sexta: 9h às 18h</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-base font-semibold mb-6">Contato</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <svg class="h-4 w-4 text-gray-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span class="text-gray-300 text-sm">Florianópolis e Brusque - SC - Brasil</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="h-4 w-4 text-gray-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              <div>
+                <a href="https://wa.me/5548999155655" target="_blank" class="block text-gray-300 hover:text-white text-sm">(48) 99915-5655</a>
+                <a href="https://wa.me/5547996085000" target="_blank" class="block text-gray-300 hover:text-white text-sm">(47) 99608-5000</a>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="h-4 w-4 text-gray-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <a href="mailto:track@trackcr.com.br" class="text-gray-300 hover:text-white text-sm">track@trackcr.com.br</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-gray-400 text-sm">© 2026 Track. Todos os direitos reservados.</p>
+        <div class="flex gap-6">
+          <button onclick="goTo('contato')" class="text-gray-400 hover:text-white text-sm transition-colors">Fale Conosco</button>
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Política de Privacidade</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp float -->
+  <a href="https://wa.me/5548999155655" target="_blank" rel="noopener noreferrer"
+    class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white rounded-full w-14 h-14 flex items-center justify-center shadow-xl transition-all duration-300 hover:scale-110 z-50"
+    aria-label="WhatsApp">
+    <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script>
+    // Navbar shadow on scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Smooth scroll to section
+    function goTo(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.pageYOffset - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+
+    // Dropdown
+    function toggleDropdown(btn) {
+      const menu = btn.nextElementSibling;
+      const isOpen = menu.classList.contains('open');
+      document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open'));
+      if (!isOpen) menu.classList.add('open');
+    }
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open'));
+      }
+    });
+
+    // Mobile menu
+    function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('open'); }
+    function closeMenu()  { document.getElementById('mobile-menu').classList.remove('open'); }
+    function toggleSolucoes() { document.getElementById('mobile-solucoes').classList.toggle('hidden'); }
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const s = document.getElementById('form-success');
+      s.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => s.classList.add('hidden'), 5000);
+    }
+  </script>
+</body>
+</html>
